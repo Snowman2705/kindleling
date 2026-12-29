@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+dist/
+*.tmp
+.venv/
+.idea/
+.vscode/
+# never commit personal settings or history
+config.json
+*.db

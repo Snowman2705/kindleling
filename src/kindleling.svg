@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="70%">
+      <stop offset="0" stop-color="#b3000f"/>
+      <stop offset="0.55" stop-color="#6e0008"/>
+      <stop offset="1" stop-color="#1a0002"/>
+    </radialGradient>
+    <radialGradient id="body" cx="38%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#3a3a3a"/>
+      <stop offset="0.35" stop-color="#111"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff3b3b"/>
+      <stop offset="1" stop-color="#c4000c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background tile -->
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#bg)"/>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="6"/>
+
+  <!-- faint web -->
+  <g stroke="#000" stroke-opacity=".28" stroke-width="1.6" fill="none">
+    <path d="M128 8V248M8 128H248M43 43L213 213M213 43L43 213"/>
+    <path d="M128 40L190 66L216 128L190 190L128 216L66 190L40 128L66 66Z"/>
+    <path d="M128 74L166 90L182 128L166 166L128 182L90 166L74 128L90 90Z"/>
+  </g>
+
+  <!-- silk thread the widow hangs from -->
+  <path d="M128 8V74" stroke="#000" stroke-opacity=".7" stroke-width="2"/>
+
+  <!-- legs: left side, mirrored for the right -->
+  <g id="legs" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M114 84 L80 50 L60 18"/>
+    <path d="M111 92 L64 78 L28 66"/>
+    <path d="M111 101 L62 122 L32 150"/>
+    <path d="M115 109 L80 160 L62 214"/>
+  </g>
+  <use href="#legs" transform="translate(256 0) scale(-1 1)"/>
+
+  <!-- leg tips a touch thinner -->
+  <g fill="#000">
+    <circle cx="80" cy="50" r="5"/><circle cx="64" cy="78" r="5"/>
+    <circle cx="62" cy="122" r="5"/><circle cx="80" cy="160" r="5"/>
+    <circle cx="176" cy="50" r="5"/><circle cx="192" cy="78" r="5"/>
+    <circle cx="194" cy="122" r="5"/><circle cx="176" cy="160" r="5"/>
+  </g>
+
+  <!-- cephalothorax + head -->
+  <ellipse cx="128" cy="96" rx="19" ry="21" fill="url(#body)"/>
+  <ellipse cx="128" cy="76" rx="10" ry="8" fill="#000"/>
+  <!-- abdomen -->
+  <ellipse cx="128" cy="158" rx="46" ry="54" fill="url(#body)"/>
+  <!-- gloss -->
+  <ellipse cx="111" cy="132" rx="15" ry="20" fill="#fff" fill-opacity=".13" transform="rotate(-20 111 132)"/>
+  <ellipse cx="121" cy="90" rx="6" ry="7" fill="#fff" fill-opacity=".12"/>
+
+  <!-- the red hourglass -->
+  <path d="M110 134 Q128 140 146 134 Q132 150 130.5 160 Q132 170 146 186 Q128 180 110 186 Q124 170 125.5 160 Q124 150 110 134Z"
+        fill="url(#glass)" stroke="#5a0006" stroke-width="1.5"/>
+
+  <!-- eyes -->
+  <g fill="#ff2a2a">
+    <circle cx="124" cy="72" r="2"/><circle cx="132" cy="72" r="2"/>
+  </g>
+</svg>
