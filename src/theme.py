@@ -1,4 +1,5 @@
 """Kindleling look & feel: blood red and black."""
+import re
 from PyQt6.QtCore import QByteArray, QRectF, Qt
 from PyQt6.QtGui import QColor, QIcon, QImage, QPainter, QPalette, QPixmap
 from PyQt6.QtSvg import QSvgRenderer
@@ -159,6 +160,33 @@ QHeaderView::section { background: #1c0204; color: #ff5468; padding: 7px 6px;
                        border-right: 1px solid #2a0004; font-weight: bold; }
 QTableCornerButton::section { background: #1c0204; border: none; }
 
+QTreeWidget { background: #0e0e0e; alternate-background-color: #160809;
+              border: 1px solid #3a0007; border-radius: 8px;
+              selection-background-color: #8a0010; selection-color: #fff; }
+QTreeWidget::item { padding: 5px 4px; border: none; }
+QTreeWidget::item:hover { background: #22070a; }
+QTreeWidget::item:selected { background: #8a0010; color: #fff; }
+QTreeView::branch { background: transparent; }
+QTreeView::branch:has-children:closed { image: url(@RIGHT@); }
+QTreeView::branch:has-children:open { image: url(@DOWN@); }
+
+#detailPanel { background: #130406; border: 1px solid #4a0009; border-left: 3px solid #d0021b;
+               border-radius: 8px; margin: 4px 6px 8px 0; }
+#detailPanel QLabel { background: transparent; }
+#detailHead { color: #ff3b4e; font-weight: bold; letter-spacing: 2px; font-size: 9.5pt;
+              padding-bottom: 2px; border-bottom: 1px solid #3a0007; }
+#detailKey { color: #8f7474; }
+#detailVal { color: #f0e4e4; }
+#detailMissing { color: #5a4444; }
+#coverThumb, #coverPreview { background: #160809; border: 1px solid #3a0007; border-radius: 6px;
+                             color: #6d5050; }
+#dialogFile { color: #ff5468; font-size: 11pt; }
+#dialogNote { color: #a08c8c; padding-bottom: 4px; }
+
+QPlainTextEdit { background: #141414; border: 1px solid #3a0007; border-radius: 6px;
+                 padding: 4px 6px; color: #eee; selection-background-color: #8a0010; }
+QPlainTextEdit:focus { border: 1px solid #e0102a; }
+
 QLineEdit, QSpinBox, QComboBox {
     background: #141414; border: 1px solid #3a0007; border-radius: 6px;
     padding: 6px 8px; color: #eee; selection-background-color: #8a0010; }
@@ -205,7 +233,7 @@ def _arrow_files():
     d = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "kindleling"
     d.mkdir(parents=True, exist_ok=True)
     paths = {}
-    for name, pts in (("down", "1,3 11,3 6,9"), ("up", "1,9 11,9 6,3")):
+    for name, pts in (("down", "1,3 11,3 6,9"), ("up", "1,9 11,9 6,3"), ("right", "3,1 9,6 3,11")):
         f = d / f"arrow-{name}.svg"
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12">'
                f'<polygon points="{pts}" fill="{BLOOD_GLOW}"/></svg>')
@@ -234,8 +262,9 @@ def apply(app):
     app.setPalette(pal)
     try:
         arrows = _arrow_files()
-        css = STYLESHEET.replace("@DOWN@", arrows["down"]).replace("@UP@", arrows["up"])
+        css = (STYLESHEET.replace("@DOWN@", arrows["down"]).replace("@UP@", arrows["up"])
+               .replace("@RIGHT@", arrows["right"]))
     except OSError:
-        css = STYLESHEET.replace("url(@DOWN@)", "none").replace("url(@UP@)", "none")
+        css = re.sub(r"url\(@\w+@\)", "none", STYLESHEET)
     app.setStyleSheet(css)
     app.setWindowIcon(icon())

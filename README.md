@@ -22,7 +22,13 @@ and tested on Ubuntu with KDE Plasma) with a blood-red-and-black look.
 - **Drag & drop** books, whole folders, or pick them from a file dialog — send many at once
 - **Automatic conversion** — MOBI, AZW3, FB2, CBZ, ODT and more are converted to EPUB
   with Calibre before sending (Amazon no longer accepts MOBI)
-- **Send history** stored in a local SQLite database — search, filter, resend, export to CSV
+- **Fix missing book details** — add or correct title, author, series, publication date,
+  publisher, language, ISBN, tags, description and cover for books downloaded without them.
+  *Guess from file name* reads names like `Title (Series Book 1) (Author) (z-library.sk)`.
+  The details are written into the copy sent to your Kindle, so it shows the right title and
+  author — your original file is only changed if you ask
+- **Expandable send history** stored in a local SQLite database — click ▸ on any entry to see
+  the full book and delivery details; search, filter, sort, resize columns, resend, export to CSV
 - **Already-sent warning** when you queue a book you've delivered before
 - **Mail-server receipts** — the server's "queued as …" ID is saved, so a lost book can be traced
 - **Provider presets** for Gmail, Outlook, Yahoo, iCloud, Fastmail and Proton Bridge,
@@ -34,6 +40,27 @@ and tested on Ubuntu with KDE Plasma) with a blood-red-and-black look.
 <p align="center">
   <img src="docs/screenshots/history.png" width="720" alt="Send history">
 </p>
+
+## Adding missing book details
+
+Books from some sites arrive with no author, a title like
+`Carmilla (J. Sheridan Le Fanu) (z-library.sk, 1lib.sk)`, or no date. Books like this show
+**＋ add details** in the queue.
+
+<p align="center">
+  <img src="docs/screenshots/details.png" width="560" alt="Book details editor">
+</p>
+
+1. Double-click the book (or select it and press **✎ Edit details…**). You can also edit from
+   an expanded entry in **History**.
+2. Press **✨ Guess from file name** to fill in what the file name gives away, then correct or
+   add the rest: series and number, published date (`1872` or `1872-05-01`), publisher,
+   language, ISBN, tags, description and a cover image.
+3. **Save.** Next time you send that book, Kindleling writes these details into the copy it
+   sends (TXT/HTML are converted to EPUB so they can hold them). Tick **Also save these
+   details into the original file** to fix the file on disk too.
+
+Details are remembered per file, and past history entries for that book are updated.
 
 ## Supported formats
 
@@ -105,7 +132,8 @@ and run it — it only needs Python 3 and PyQt6 on the system.
 | What | Path |
 |---|---|
 | Settings | `~/.config/kindleling/config.json` (readable only by you) |
-| Send history | `~/.local/share/kindleling/history.db` (SQLite) |
+| Send history & book details | `~/.local/share/kindleling/history.db` (SQLite) |
+| Covers you picked | `~/.local/share/kindleling/covers/` |
 
 > **Note:** the SMTP password is stored in the settings file in plain text (file mode
 > `600`). Use an app password, never your main account password.
@@ -116,7 +144,8 @@ and run it — it only needs Python 3 and PyQt6 on the system.
 kindleling/
 ├── src/
 │   ├── app.py          # UI, settings, sending, conversion
-│   ├── history.py      # SQLite send history
+│   ├── history.py      # SQLite send history + saved book details
+│   ├── metadata.py     # read / guess / write book details via Calibre
 │   ├── theme.py        # blood-red & black theme + embedded icon
 │   ├── kindleling.svg  # logo
 │   └── __main__.py     # entry point for the zipapp
